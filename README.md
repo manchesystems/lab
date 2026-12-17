@@ -1,43 +1,43 @@
+![Manche Lab](assets/banner.svg)
+
 # Manche Lab
 
-> Reproducible compatibility testing and change impact analysis.
+Compares caller-supplied baseline and target execution results against explicit invariants. Missing results produce an unknown outcome; this is not an EVM or fork runner.
 
-**Manche Systems** · Understand What Connects.
+Part of the proposed Manche Dependency Protocol. Robinhood Chain is the target ecosystem; production integration is not verified.
 
-## Overview
+## Public functions
 
-Manche Systems is designing dependency intelligence infrastructure for Robinhood Chain. This repository defines the scope of the Lab component within the proposed Manche Dependency Protocol (MDP).
+- `evaluateCompatibility`
+
+## Quick start
+
+Node.js 22+, no external dependencies.
+
+```sh
+git clone https://github.com/manchesystems/lab.git
+cd lab
+npm test
+node examples/basic.mjs
+```
+
+```js
+import { evaluateCompatibility } from './src/index.mjs';
+const scenario={cases:[{id:'read',invariant:'same-return'}]};
+const baseline=[{id:'read',ok:true,data:'0x01'}];
+console.log(evaluateCompatibility(scenario,baseline,[{id:'read',ok:true,data:'0x02'}]));
+```
+
+## Repository layout
+
+- `src/index.mjs`: implementation
+- `examples/basic.mjs`: local example
+- `test/index.test.mjs`: fixture tests
 
 ## Development status
 
-Design specification / initial repository setup. Implementation, integration tests and production deployment are not established by this document. No working package, API endpoint or deployed contract is claimed here.
+Experimental local baseline, not a deployed service or security guarantee. Next: validate the interfaces against actual chain data and add integration coverage.
 
-## Scope
+[Architecture](https://github.com/manchesystems/docs) · [Ecosystem](https://github.com/manchesystems) · [Website](https://manchesystems.pro) · [X](https://x.com/MancheSystemsHQ)
 
-- Compare baseline and target states against explicit test scenarios
-- Evaluate return values, reverts and defined invariants
-- Record block references, test inputs and execution engine versions
-
-## Engineering plan
-
-- [ ] Define deterministic scenario and result formats.
-- [ ] Build local EVM fixtures and baseline comparison tests.
-- [ ] Validate fork and replay support against Robinhood Chain.
-
-**Proposed stack:** Foundry / REVM (proposed).
-
-## Design principles
-
-- Preserve chain and block provenance; distinguish observations from inference.
-- Report missing data and unsupported capabilities rather than inventing results.
-- Keep interfaces versioned and testable; do not treat analysis as a guarantee of security.
-
-## Ecosystem
-
-[core](https://github.com/manchesystems/core) · [graph](https://github.com/manchesystems/graph) · [signal](https://github.com/manchesystems/signal) · [web](https://github.com/manchesystems/web) · [lab](https://github.com/manchesystems/lab) · [contracts](https://github.com/manchesystems/contracts) · [sdk](https://github.com/manchesystems/sdk) · [cli](https://github.com/manchesystems/cli) · [mcp](https://github.com/manchesystems/mcp) · [indexer](https://github.com/manchesystems/indexer)
-
-## Project
-
-[GitHub](https://github.com/manchesystems) · [X](https://x.com/MancheSystemsHQ)
-
-License terms are defined by applicable repository license files and third-party notices. Brand assets are not automatically licensed for reuse.
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)
